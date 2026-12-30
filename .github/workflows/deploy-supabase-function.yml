@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - "supabase/functions/dynamic-image-view/**"
-      - ".github/workflows/deploy-supabase-function.yml"
   workflow_dispatch:
 
 jobs:
