@@ -9,7 +9,7 @@ const cors = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-  let stage = "request"; // Deployment check
+  let stage = "request"; // Diagnostic deployment
   try {
     stage = "parse_request";
     const { token } = await req.json();
