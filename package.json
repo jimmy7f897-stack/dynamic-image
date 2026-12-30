@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "cf deploy"
+    "build": "cf build",
+    "preview": "cf dev",
+    "deploy": "cf deploy --prebuilt"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
