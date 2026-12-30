@@ -31,6 +31,7 @@ async function makeImageBlob(file, text=''){
  }finally{URL.revokeObjectURL(objectUrl);}
 }
 function App(){
+ const [shareUrl,setShareUrl]=useState('');
  const [session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[msg,setMsg]=useState(''),[items,setItems]=useState([]),[title,setTitle]=useState('我的图片'),[file,setFile]=useState(null),[preview,setPreview]=useState(''),[overlay,setOverlay]=useState(''),[messageText,setMessageText]=useState(''),[busy,setBusy]=useState(false);
  const [editId,setEditId]=useState(null),[editTitle,setEditTitle]=useState(''),[editFile,setEditFile]=useState(null),[editPreview,setEditPreview]=useState(''),[editOverlay,setEditOverlay]=useState(''),[editMessageText,setEditMessageText]=useState('');
  const token=location.pathname.startsWith('/view/')?decodeURIComponent(location.pathname.slice(6)):'';
