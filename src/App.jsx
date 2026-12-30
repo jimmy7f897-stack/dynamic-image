@@ -16,7 +16,7 @@ async function makeMessageBlob(text){
  ctx.fillStyle='#555';ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText('消息内容',width/2,pad+20);
  let y=pad+70;
  wrapped.forEach((rows,i)=>{const boxW=Math.min(maxText+64,Math.max(210,Math.max(...rows.map(t=>probe.measureText(t).width))+64));const x=width-pad-boxW;const h=heights[i];ctx.fillStyle='#d9f2d0';ctx.beginPath();ctx.roundRect(x,y,boxW,h,22);ctx.fill();ctx.fillStyle='#202124';ctx.font='36px sans-serif';ctx.textAlign='left';rows.forEach((row,j)=>ctx.fillText(row,x+32,y+52+j*lineH));y+=h+gap;});
- return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('内容图片生成失败')),'image/png'));
+ return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('内容图片生成失败')),'image/jpeg',.92));
 }
 async function makeImageBlob(file, text=''){
  if(!text.trim())return file;
@@ -32,7 +32,7 @@ async function makeImageBlob(file, text=''){
  }finally{URL.revokeObjectURL(objectUrl);}
 }
 function App(){
- const [session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[msg,setMsg]=useState(''),[items,setItems]=useState([]),[title,setTitle]=useState('我的图片'),[file,setFile]=useState(null),[preview,setPreview]=useState(''),[overlay,setOverlay]=useState(''),[busy,setBusy]=useState(false);
+ const [session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[msg,setMsg]=useState(''),[items,setItems]=useState([]),[title,setTitle]=useState('我的图片'),[file,setFile]=useState(null),[preview,setPreview]=useState(''),[overlay,setOverlay]=useState(''),[messageText,setMessageText]=useState(''),[busy,setBusy]=useState(false);
  const [editId,setEditId]=useState(null),[editTitle,setEditTitle]=useState(''),[editFile,setEditFile]=useState(null),[editPreview,setEditPreview]=useState(''),[editOverlay,setEditOverlay]=useState(''),[editMessageText,setEditMessageText]=useState('');
  const token=location.pathname.startsWith('/view/')?decodeURIComponent(location.pathname.slice(6)):'';
  const [shared,setShared]=useState(null);
