@@ -10,6 +10,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
   let stage = "request"; // Diagnostic deployment
+// Automatic database permission repair is run by the repository deployment workflow.
+
   try {
     stage = "parse_request";
     const { token } = await req.json();
