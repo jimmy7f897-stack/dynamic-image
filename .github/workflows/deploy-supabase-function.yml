@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "supabase/functions/dynamic-image-view/**"
+      - ".github/workflows/deploy-supabase-function.yml"
   workflow_dispatch:
 
 jobs:
@@ -24,3 +25,14 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy dynamic-image-view --project-ref gyhajxzwpqaalpiniqsj --yes
+
+      - name: Repair server-side database read permission
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.supabase.com/v1/projects/gyhajxzwpqaalpiniqsj/database/query" \
+            --header "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data '{"query":"GRANT USAGE ON SCHEMA public TO service_role; GRANT SELECT ON TABLE public.dynamic_images TO service_role;"}'
