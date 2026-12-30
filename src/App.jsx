@@ -9,7 +9,7 @@ function App(){
  const [shared,setShared]=useState(null);
  useEffect(()=>{if(!configured)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{if(token){fetchView();}else if(session){loadItems();}},[token,session]);
- async function fetchView(){try{const {data,error}=await supabase.functions.invoke('dynamic-image-view',{body:{token}});if(error)throw error;if(!data?.signedUrl)throw Error(data?.error||'分享链接无效或已失效');setShared(data);}catch(e){setMsg(e.message||'暂时无法打开图片');}}
+ async function fetchView(){try{const {data,error}=await supabase.functions.invoke('dynamic-image-view',{body:{token}});if(error){let detail='';try{detail=await error.context?.json().then(x=>x.error||JSON.stringify(x)).catch(()=> '');}catch{}throw Error(detail||error.message||'暂时无法打开图片');}if(!data?.signedUrl)throw Error(data?.error||'分享链接无效或已失效');setShared(data);}catch(e){setMsg(e.message||'暂时无法打开图片');}}
  async function loadItems(){const {data,error}=await supabase.from('dynamic_images').select('id,title,current_object_path,created_at').order('created_at',{ascending:false});if(error)setMsg(error.message);else setItems(data||[]);}
  async function login(e){e.preventDefault();setBusy(true);setMsg('');const {error}=await supabase.auth.signInWithPassword({email,password});setBusy(false);setMsg(error?error.message:'登录成功');}
  async function upload(){if(!file)return setMsg('请先选择图片');setBusy(true);setMsg('正在保存图片…');try{const user=(await supabase.auth.getUser()).data.user;if(!user)throw Error('请先登录');const id=crypto.randomUUID(),version=Date.now()+'.jpg',path=user.id+'/'+id+'/'+version;
